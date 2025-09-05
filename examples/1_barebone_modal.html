@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML-only &lt;dialog&gt; demo (no CSS/JS)</title>
+  </head>
+  <body>
+    <h1>HTML-only &lt;dialog&gt; demo</h1>
+    <p>This page shows a non‑modal dialog using only HTML. Click “OK” to close it.</p>
+
+    <!-- Non-modal dialog opened with the boolean "open" attribute -->
+    <dialog open>
+      <p>Greetings, one and all!</p>
+      <!-- method="dialog" closes the dialog without JS -->
+      <form method="dialog">
+        <button>OK</button>
+      </form>
+    </dialog>
+
+    <p>Note: Without JavaScript, reopening the dialog typically requires reloading the page.</p>
+  </body>
+</html>

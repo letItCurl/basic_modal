@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><dialog> modal opened with JavaScript</title>
+  </head>
+  <body>
+    <h1>Modal <code>&lt;dialog&gt;</code> opened with JavaScript</h1>
+
+    <!-- The dialog itself (initially closed) -->
+    <dialog id="demo">
+      <button id="close" autofocus>Close</button>
+      <p>This modal dialog is opened via <code>showModal()</code> and closed via <code>close()</code>.</p>
+    </dialog>
+
+    <!-- Control to show the dialog -->
+    <button id="show">Show the dialog</button>
+
+    <!-- Minimal JS to open/close the dialog, per MDN pattern -->
+    <script>
+      const dialog = document.getElementById('demo');
+      const showBtn = document.getElementById('show');
+      const closeBtn = document.getElementById('close');
+
+      // Open the dialog modally
+      showBtn.addEventListener('click', () => {
+        dialog.showModal();
+      });
+
+      // Close the dialog
+      closeBtn.addEventListener('click', () => {
+        dialog.close();
+      });
+    </script>
+  </body>
+</html>

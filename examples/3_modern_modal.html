@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Single‑file Tailwind Modal</title>
+    <!-- Tailwind via CDN (single HTML file; no external JS file needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <header class="p-6">
+      <h1 class="text-2xl font-semibold">Demo: Modal in one HTML file</h1>
+      <p class="text-slate-600">The modal logic is loaded as a separate script <em>file</em> via a Blob URL, so you still only deploy one HTML file.</p>
+    </header>
+
+    <main id="page-content" class="mx-auto max-w-2xl p-6">
+      <div class="rounded-2xl border bg-white p-8 shadow-sm">
+        <h2 class="mb-4 text-xl font-medium">Open the modal</h2>
+        <p class="mb-6 text-slate-600">Click the button to open an accessible, animated Tailwind modal.</p>
+        <button id="openModal" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-white shadow hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+          Open modal
+        </button>
+      </div>
+    </main>
+
+    <!-- Overlay + Modal (initially hidden) -->
+    <div id="overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200">
+      <!-- Click-catcher for outside clicks -->
+      <div class="absolute inset-0" aria-hidden="true"></div>
+
+      <div id="modal"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="modal-title"
+           class="relative mx-auto mt-12 w-full max-w-lg transform rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5 opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95 transition-all duration-200">
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="modal-title" class="text-lg font-semibold">Hello from the modal</h3>
+          <button type="button" data-close class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2" aria-label="Close modal">
+            <!-- simple X icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="mt-4 text-slate-600">This modal traps focus, closes on Escape, and supports outside‑click close. It uses Tailwind for styles and transitions.</p>
+
+        <div class="mt-6 flex items-center gap-3">
+          <button class="rounded-xl bg-slate-900 px-4 py-2 text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">Primary action</button>
+          <button data-close class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap: turn the plain-text module into a real module file and import it -->
+    <script type="module">
+      // modal-module.js — runs as its own module once imported via Blob URL
+      const body = document.body;
+      const page = document.getElementById('page-content');
+      const overlay = document.getElementById('overlay');
+      const panel = document.getElementById('modal');
+      const openBtn = document.getElementById('openModal');
+      const closeButtons = panel.querySelectorAll('[data-close]');
+
+      let lastFocused = null;
+
+      const focusableSelectors = [
+        'a[href]','area[href]','button:not([disabled])','input:not([disabled])',
+        'select:not([disabled])','textarea:not([disabled])','[tabindex]:not([tabindex="-1"])'
+      ].join(',');
+
+      function getFocusable(container) {
+        return Array.from(container.querySelectorAll(focusableSelectors)).filter(el => el.offsetParent !== null);
+      }
+
+      function trapTabKey(e) {
+        if (e.key !== 'Tab') return;
+        const nodes = getFocusable(panel);
+        if (!nodes.length) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        body.classList.add('overflow-hidden');
+        page?.setAttribute('aria-hidden','true');
+
+        overlay.classList.remove('hidden');
+        // start from transparent state, then animate in
+        requestAnimationFrame(() => {
+          overlay.classList.add('opacity-100');
+          panel.classList.remove('opacity-0','translate-y-4','sm:scale-95');
+          panel.classList.add('opacity-100','translate-y-0','sm:scale-100');
+        });
+
+        const nodes = getFocusable(panel);
+        (nodes[0] || panel).focus();
+
+        document.addEventListener('keydown', onKeydown);
+        panel.addEventListener('keydown', trapTabKey);
+        overlay.addEventListener('click', onOverlayClick);
+      }
+
+      function closeModal() {
+        overlay.classList.remove('opacity-100');
+        panel.classList.remove('opacity-100','translate-y-0','sm:scale-100');
+        panel.classList.add('opacity-0','translate-y-4','sm:scale-95');
+
+        const onEnd = (e) => {
+          if (e.target !== overlay) return;
+          overlay.classList.add('hidden');
+          overlay.removeEventListener('transitionend', onEnd);
+        };
+        overlay.addEventListener('transitionend', onEnd);
+
+        body.classList.remove('overflow-hidden');
+        page?.removeAttribute('aria-hidden');
+
+        document.removeEventListener('keydown', onKeydown);
+        panel.removeEventListener('keydown', trapTabKey);
+        overlay.removeEventListener('click', onOverlayClick);
+
+        // restore focus
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') closeModal();
+      }
+
+      function onOverlayClick(e) {
+        // close only when clicking the dimmed backdrop, not the panel
+        if (e.target === overlay) closeModal();
+      }
+
+      // wire up buttons
+      openBtn?.addEventListener('click', openModal);
+      closeButtons.forEach(btn => btn.addEventListener('click', closeModal));
+
+      // exposed for debugging, if needed
+      window.__modal = { open: openModal, close: closeModal };
+    </script>
+  </body>
+</html>

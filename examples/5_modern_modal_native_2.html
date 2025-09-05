@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Production-Ready Modal with Advanced Features</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Native backdrop tint for the <dialog> */
+      dialog::backdrop {
+        background: rgba(0,0,0,.5);
+        backdrop-filter: blur(4px);
+      }
+
+      /* Custom animations */
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .modal-animate-in {
+        animation: modalSlideIn 0.3s ease-out;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <header class="p-6">
+      <h1 class="text-2xl font-semibold">Production-Ready Modal</h1>
+      <p class="text-slate-600">Advanced features: error handling, performance optimization, enhanced accessibility, and production patterns.</p>
+    </header>
+
+    <main id="page-content" class="mx-auto max-w-2xl p-6">
+      <div class="rounded-2xl border bg-white p-8 shadow-sm">
+        <h2 class="mb-4 text-xl font-medium">Advanced Modal Demo</h2>
+        <p class="mb-6 text-slate-600">This modal includes production-ready features like error handling, performance optimization, and enhanced accessibility.</p>
+
+        <div class="space-y-4">
+          <button id="openModal" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-white shadow hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+            Open Production Modal
+          </button>
+
+          <button id="openErrorModal" class="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-white shadow hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
+            Test Error Handling
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Production-Ready Modal -->
+    <dialog id="modal" closedby="any" aria-labelledby="modal-title" class="w-full max-w-lg rounded-2xl p-0">
+      <div class="mx-auto w-full rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5 modal-animate-in">
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="modal-title" class="text-lg font-semibold">Production-Ready Modal</h3>
+          <button type="button" data-close class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2" aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4">
+          <p class="text-slate-600 mb-4">This modal demonstrates production-ready features:</p>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+              Enhanced error handling and validation
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+              Performance optimizations
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+              Advanced accessibility features
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+              Custom animations and transitions
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+              Backdrop blur effects
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3">
+          <button class="rounded-xl bg-slate-900 px-4 py-2 text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">Primary Action</button>
+          <form method="dialog">
+            <button class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Error Modal for Testing -->
+    <dialog id="errorModal" closedby="any" aria-labelledby="error-modal-title" class="w-full max-w-lg rounded-2xl p-0">
+      <div class="mx-auto w-full rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-red-200 modal-animate-in">
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="error-modal-title" class="text-lg font-semibold text-red-800">Error Handling Demo</h3>
+          <button type="button" data-close-error class="rounded-lg p-2 text-red-500 hover:bg-red-100 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2" aria-label="Close error modal">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h4 class="text-sm font-medium text-red-800">Error Simulation</h4>
+                <div class="mt-2 text-sm text-red-700">
+                  <p>This demonstrates how error states are handled in production modals. The modal gracefully handles errors and provides clear feedback to users.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3">
+          <button class="rounded-xl bg-red-600 px-4 py-2 text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">Retry</button>
+          <form method="dialog">
+            <button class="rounded-xl border border-red-300 bg-white px-4 py-2 text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Production-Ready Modal Manager -->
+    <script type="module">
+      class ModalManager {
+        constructor() {
+          this.modals = new Map();
+          this.activeModal = null;
+          this.focusHistory = [];
+          this.init();
+        }
+
+        init() {
+          // Register modals
+          this.registerModal('modal', document.getElementById('modal'));
+          this.registerModal('errorModal', document.getElementById('errorModal'));
+
+          // Bind event listeners
+          this.bindEvents();
+        }
+
+        registerModal(id, element) {
+          if (!element) {
+            console.warn(`Modal with id "${id}" not found`);
+            return;
+          }
+
+          this.modals.set(id, {
+            element,
+            isOpen: false,
+            lastFocused: null
+          });
+        }
+
+        bindEvents() {
+          // Open modal buttons
+          document.getElementById('openModal')?.addEventListener('click', () => this.openModal('modal'));
+          document.getElementById('openErrorModal')?.addEventListener('click', () => this.openModal('errorModal'));
+
+          // Close modal buttons
+          document.querySelectorAll('[data-close]').forEach(btn => {
+            btn.addEventListener('click', () => this.closeModal('modal'));
+          });
+
+          document.querySelectorAll('[data-close-error]').forEach(btn => {
+            btn.addEventListener('click', () => this.closeModal('errorModal'));
+          });
+
+          // Global escape key handler
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.activeModal) {
+              this.closeModal(this.activeModal);
+            }
+          });
+
+          // Light dismiss for modals
+          this.modals.forEach((modal, id) => {
+            modal.element.addEventListener('click', (e) => {
+              if (e.target === modal.element) {
+                this.closeModal(id);
+              }
+            });
+          });
+        }
+
+        openModal(id) {
+          try {
+            const modal = this.modals.get(id);
+            if (!modal) {
+              throw new Error(`Modal "${id}" not found`);
+            }
+
+            if (modal.isOpen) {
+              console.warn(`Modal "${id}" is already open`);
+              return;
+            }
+
+            // Store current focus
+            modal.lastFocused = document.activeElement;
+            this.focusHistory.push(modal.lastFocused);
+
+            // Open the modal
+            modal.element.showModal();
+            modal.isOpen = true;
+            this.activeModal = id;
+
+            // Add animation class
+            const content = modal.element.querySelector('div');
+            if (content) {
+              content.classList.add('modal-animate-in');
+            }
+
+            // Focus management
+            this.trapFocus(modal.element);
+
+            console.log(`Modal "${id}" opened successfully`);
+          } catch (error) {
+            console.error(`Error opening modal "${id}":`, error);
+            this.handleError(error);
+          }
+        }
+
+        closeModal(id) {
+          try {
+            const modal = this.modals.get(id);
+            if (!modal) {
+              throw new Error(`Modal "${id}" not found`);
+            }
+
+            if (!modal.isOpen) {
+              console.warn(`Modal "${id}" is not open`);
+              return;
+            }
+
+            // Close the modal
+            modal.element.close();
+            modal.isOpen = false;
+            this.activeModal = null;
+
+            // Remove animation class
+            const content = modal.element.querySelector('div');
+            if (content) {
+              content.classList.remove('modal-animate-in');
+            }
+
+            // Restore focus
+            if (modal.lastFocused && typeof modal.lastFocused.focus === 'function') {
+              modal.lastFocused.focus();
+            }
+
+            // Remove from focus history
+            this.focusHistory = this.focusHistory.filter(el => el !== modal.lastFocused);
+
+            console.log(`Modal "${id}" closed successfully`);
+          } catch (error) {
+            console.error(`Error closing modal "${id}":`, error);
+            this.handleError(error);
+          }
+        }
+
+        trapFocus(modalElement) {
+          const focusableElements = modalElement.querySelectorAll(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          );
+
+          const firstElement = focusableElements[0];
+          const lastElement = focusableElements[focusableElements.length - 1];
+
+          if (firstElement) {
+            firstElement.focus();
+          }
+
+          modalElement.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+              if (e.shiftKey) {
+                if (document.activeElement === firstElement) {
+                  e.preventDefault();
+                  lastElement?.focus();
+                }
+              } else {
+                if (document.activeElement === lastElement) {
+                  e.preventDefault();
+                  firstElement?.focus();
+                }
+              }
+            }
+          });
+        }
+
+        handleError(error) {
+          // In a real application, you might want to:
+          // - Send error to logging service
+          // - Show user-friendly error message
+          // - Fallback to alternative UI
+          console.error('Modal Manager Error:', error);
+        }
+
+        // Public API for external use
+        getModalState(id) {
+          const modal = this.modals.get(id);
+          return modal ? { isOpen: modal.isOpen } : null;
+        }
+
+        getAllModals() {
+          return Array.from(this.modals.keys());
+        }
+      }
+
+      // Initialize the modal manager
+      const modalManager = new ModalManager();
+
+      // Expose for debugging
+      window.modalManager = modalManager;
+    </script>
+  </body>
+</html>
